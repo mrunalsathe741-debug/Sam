@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine's Day Sammu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    background:radial-gradient(circle at top,#8b0000,#4b0000,#2b0000 80%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    position:relative;
+}
+
+/* Floating doodles */
+.doodle{
+    position:absolute;
+    font-size:20px;
+    animation:floatUp 10s linear infinite;
+    opacity:0.8;
+}
+@keyframes floatUp{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Glowing rotating rings */
+.ring{
+    position:absolute;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    border:2px dashed rgba(255,105,180,0.4);
+    animation:rotate 20s linear infinite;
+}
+
+.ring2{
+    width:280px;
+    height:280px;
+    border:2px dotted rgba(255,20,147,0.4);
+    animation:rotateReverse 15s linear infinite;
+}
+
+@keyframes rotate{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+@keyframes rotateReverse{
+    0%{transform:rotate(360deg);}
+    100%{transform:rotate(0deg);}
+}
+
+/* Beating Heart */
+.heart{
+    position:relative;
+    width:120px;
+    height:110px;
+    background:#ff1744;
+    transform:rotate(-45deg);
+    animation:beat 1s infinite;
+    margin-bottom:30px;
+    box-shadow:0 0 40px #ff1744;
+}
+
+.heart:before,
+.heart:after{
+    content:"";
+    position:absolute;
+    width:120px;
+    height:110px;
+    background:#ff1744;
+    border-radius:50%;
+}
+
+.heart:before{
+    top:-60px;
+    left:0;
+}
+
+.heart:after{
+    left:60px;
+    top:0;
+}
+
+@keyframes beat{
+    0%,100%{transform:rotate(-45deg) scale(1);}
+    50%{transform:rotate(-45deg) scale(1.2);}
+}
+
+/* Envelope */
+.envelope{
+    width:120px;
+    height:80px;
+    background:#b3003c;
+    position:relative;
+    margin:20px auto;
+    cursor:pointer;
+    border-radius:10px;
+    transition:0.5s;
+}
+
+.envelope:before{
+    content:"";
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:60px solid transparent;
+    border-right:60px solid transparent;
+    border-top:40px solid #ff4d6d;
+    top:0;
+    left:0;
+    transition:0.5s;
+}
+
+.envelope.open:before{
+    transform:rotateX(180deg);
+    top:-40px;
+}
+
+/* Title */
+.title{
+    font-family:'Great Vibes',cursive;
+    font-size:3rem;
+    margin-bottom:10px;
+    color:#ff9bb3;
+    text-align:center;
+}
+
+/* Button */
+.btn{
+    padding:10px 25px;
+    border:none;
+    background:#ff1744;
+    color:white;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+/* Popup */
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:#660000;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 50px red;
+    transition:0.4s;
+}
+
+.popup.active{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.popup h2{
+    font-family:'Great Vibes',cursive;
+    font-size:2.5rem;
+    color:#ff9bb3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="ring"></div>
+<div class="ring ring2"></div>
+
+<div class="heart"></div>
+
+<div class="title">Happy Valentine's Day Sammu ❤️</div>
+
+<div class="envelope" id="envelope" onclick="openLetter()"></div>
+
+<button class="btn" onclick="openPopup()">Open My Heart 💌</button>
+
+<div class="popup" id="popup">
+    <h2>I love you more than you ❤️</h2>
+    <button class="btn" onclick="closePopup()">Close</button>
+</div>
+
+<script>
+/* Floating doodles */
+const symbols=["❤️","💕","💘","✨","🌹"];
+for(let i=0;i<40;i++){
+    let d=document.createElement("div");
+    d.className="doodle";
+    d.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+    d.style.left=Math.random()*100+"vw";
+    d.style.animationDuration=(Math.random()*6+4)+"s";
+    d.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(d);
+}
+
+function openLetter(){
+    document.getElementById("envelope").classList.toggle("open");
+}
+
+function openPopup(){
+    document.getElementById("popup").classList.add("active");
+}
+
+function closePopup(){
+    document.getElementById("popup").classList.remove("active");
+}
+</script>
+
+</body>
+</html>
